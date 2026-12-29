@@ -5,253 +5,335 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Choco — Κατάλογος</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
+    <meta name="description" content="Ο κατάλογος του Choco: καφέδες, ποτά, σνακς και γλυκά.">
+    <meta name="theme-color" content="#291c15">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preload" href="fonts/gfs-didot-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/commissioner-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="choco.css">
 </head>
 
 <body>
 
     <div class="menu-wrapper">
-        <header>
-            <div class="brand-sub">Coffee - Bar & Snacks</div>
-            <h1>Choco</h1>
-            <p class="welcome-note">Καλώς ήρθατε στον κατάλογό μας!</p>
-        </header>
+        <div class="intro">
+            <header>
+                <h1>Choco</h1>
+                <div class="intro-text">
+                    <p class="brand-sub">Coffee, bar &amp; snacks</p>
+                    <p class="welcome-note">Καλώς ήρθατε στον κατάλογό μας!</p>
+                </div>
 
-        <nav id="category-nav" class="navigation-categories">
-            <a href="#cafes" class="category-btn">Καφέδες</a>
-            <a href="#pota" class="category-btn">Ποτά</a>
-            <a href="#snacks" class="category-btn">Σνακς</a>
-        </nav>
+                <!-- Το ποτήρι: το περιεχόμενό του αλλάζει μαζί με την κατηγορία -->
+                <svg class="glass" viewBox="0 -50 200 390" aria-hidden="true" focusable="false">
+                    <defs>
+                        <clipPath id="inside">
+                            <path d="M31 62H169L150 326Q149 334 141 334H59Q51 334 50 326Z" />
+                        </clipPath>
+                        <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#9a6a45" />
+                            <stop offset=".22" stop-color="#5b3520" />
+                            <stop offset="1" stop-color="#170c07" />
+                        </linearGradient>
+                        <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#c98a4b" />
+                            <stop offset="1" stop-color="#7a2f1b" />
+                        </linearGradient>
+                    </defs>
 
+                    <g class="top top-cafes">
+                        <path d="M122 200L144-36" stroke="#c9bda9" stroke-width="4" />
+                    </g>
+                    <g class="top top-snacks">
+                        <path d="M112 100L126-16L156-4L140 100Z" fill="#7a4a30" />
+                        <path d="M112 100L126-16L130-14.400L117 100Z" fill="#a87650" />
+                    </g>
+
+                    <g clip-path="url(#inside)">
+                        <g class="fill fill-cafes">
+                            <rect x="20" y="86" width="160" height="80" fill="#e6d8be" />
+                            <rect x="20" y="146" width="160" height="196" fill="url(#coffee)" />
+                        </g>
+                        <g class="fill fill-pota">
+                            <rect x="20" y="128" width="160" height="214" fill="url(#drink)" />
+                            <path d="M62 142L128 134L138 214L72 224Z" fill="#fff" fill-opacity=".2" />
+                            <path d="M62 142L128 134L122 150L70 157Z" fill="#fff" fill-opacity=".2" />
+                        </g>
+                        <g class="fill fill-snacks">
+                            <rect x="20" y="86" width="160" height="256" fill="#2a130b" />
+                            <rect x="20" y="86" width="160" height="58" fill="#e6d8be" />
+                            <rect x="20" y="196" width="160" height="46" fill="#cdb592" />
+                            <rect x="20" y="242" width="160" height="16" fill="#6b1f22" />
+                        </g>
+                    </g>
+
+                    <g class="top top-pota">
+                        <path d="M150 34C186 40 190 74 164 88C142 100 140 124 162 134" stroke="#c4702f" stroke-width="11" />
+                        <path d="M155 36C184 44 185 72 161 85" stroke="#e3b27a" stroke-width="2.500" />
+                    </g>
+
+                    <!-- Το περίγραμμα του ποτηριού -->
+                    <path d="M24 56L44 330Q45 340 55 340H145Q155 340 156 330L176 56" stroke="currentColor" stroke-width="2.500" />
+                    <ellipse cx="100" cy="56" rx="76" ry="5" stroke="currentColor" stroke-width="2" />
+                    <path d="M42 84L58 300" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" />
+                </svg>
+            </header>
+
+            <nav id="category-nav" class="navigation-categories" aria-label="Κατηγορίες">
+                <div class="nav-track">
+                    <a href="#cafes" class="category-btn">Καφέδες</a>
+                    <a href="#pota" class="category-btn">Ποτά</a>
+                    <a href="#snacks" class="category-btn">Σνακς</a>
+                </div>
+            </nav>
+        </div>
+
+        <main>
         <section id="cafes" class="menu-category">
-            <div class="section-title">Καφέδες</div>
+            <h2 class="section-title">Καφέδες</h2>
 
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Freddo Espresso</span>
-                    <p class="item-details">+0.50 € τετραπλός.</p>
+            <div class="menu-group">
+                <h3 class="group-title">Κρύοι</h3>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Freddo Espresso</span>
+                        <p class="item-details">+0.50 € τετραπλός.</p>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
                 </div>
-
-            </div>
-            <hr>
-
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Freddo Capuccino</span>
-                    <p class="item-details">+0.50 € τετραπλός.</p>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Freddo Cappuccino</span>
+                        <p class="item-details">+0.50 € τετραπλός.</p>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
                 </div>
-
-            </div>
-            <hr>
-
-
-
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Iced Latte</span>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Iced Latte</span>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
                 </div>
-
-            </div>
-            <hr>
-
-            <div class="menu-item">
-                <span class="item-cost">2,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Espresso</span>
-                    <p class="item-details">+0.50 € διπλός.</p>
-                </div>
-
             </div>
 
-            <hr>
-
-            <div class="menu-item">
-                <span class="item-cost">2,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Capuccino</span>
-                    <p class="item-details">+0.50 € διπλός.</p>
+            <div class="menu-group">
+                <h3 class="group-title">Ζεστοί</h3>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Espresso</span>
+                        <p class="item-details">+0.50 € διπλός.</p>
+                    </div>
+                    <span class="item-cost">2,00 €</span>
                 </div>
-
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">1,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Ελληνικός Μονός</span>
-                    <p class="item-details">+0.50 € για διπλό.</p>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Cappuccino</span>
+                        <p class="item-details">+0.50 € διπλός.</p>
+                    </div>
+                    <span class="item-cost">2,00 €</span>
                 </div>
-
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Ελληνικός Μονός</span>
+                        <p class="item-details">+0.50 € για διπλό.</p>
+                    </div>
+                    <span class="item-cost">1,50 €</span>
+                </div>
             </div>
         </section>
 
 
         <section id="pota" class="menu-category">
-            <div class="section-title">Ποτά & Αναψυκτικά</div>
+            <h2 class="section-title">Ποτά &amp; Αναψυκτικά</h2>
 
-            <div class="menu-item">
-                <span class="item-cost">5,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Μπύρα Βαρέλι 500ml</span>
+            <div class="menu-group">
+                <h3 class="group-title">Μπύρες</h3>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Μπύρα Βαρέλι 500ml</span>
+                    </div>
+                    <span class="item-cost">5,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmVlcnxlbnwwfHwwfHx8MA%3D%3D"
-                    alt="Freddo Espresso" class="item-image">
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Μπύρα Μπουκάλι 500ml</span>
+                        <p class="item-details">Kaiser, Άλφα, Heineken, Radler, 0% Alcohol</p>
+                    </div>
+                    <span class="item-cost">5,00 €</span>
+                </div>
+            </div>
 
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">5,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Μπύρα μπουκάλι 500ml</span>
-                    <p class="item-details">kaiser , Αλφα , Heineken , Radler , 0% Alcohol</p>
+            <div class="menu-group">
+                <h3 class="group-title">Cocktails</h3>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Mojito</span>
+                        <p class="item-details">Λευκό ρούμι, lime, δυόσμος, ζάχαρη, σόδα</p>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1436076863939-06870fe779c2?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVlciUyMGJvdHRsZXxlbnwwfHwwfHx8MA%3D%3D"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">6,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Απλά Ποτά</span>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Aperol Spritz</span>
+                        <p class="item-details">Aperol, prosecco, σόδα</p>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1632665065125-52595b008e75?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDN8fGdpbiUyMCUyNiUyMHRvbmljfGVufDB8fDB8fHww"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">7,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Special Ποτά</span>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Margarita</span>
+                        <p class="item-details">Τεκίλα, λικέρ πορτοκάλι, lime</p>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
                 </div>
-                <img src="https://plus.unsplash.com/premium_photo-1695053979189-b01b1ace8c1d?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8amFjayUyMGRhbmllbHN8ZW58MHx8MHx8fDA%3D"
-                    alt="Freddo Espresso" class="item-image">
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Espresso Martini</span>
+                        <p class="item-details">Βότκα, λικέρ καφέ, espresso</p>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Pornstar Martini</span>
+                        <p class="item-details">Βότκα, passion fruit, βανίλια, lime, prosecco</p>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Cosmopolitan</span>
+                        <p class="item-details">Βότκα, λικέρ πορτοκάλι, cranberry, lime</p>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
+                </div>
             </div>
-            <hr>
 
-            <div class="menu-item">
-                <span class="item-cost">7,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Cocktails</span>
-                    <p class="item-details">Mojito , Apperol Spritz ,Margarita,Espresso Martini,PornStar,Cosmopolitan
-                    </p>
+            <div class="menu-group">
+                <h3 class="group-title">Ποτά</h3>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Απλά Ποτά</span>
+                    </div>
+                    <span class="item-cost">6,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29ja3RhaWx8ZW58MHx8MHx8fDA%3D"
-                    alt=" Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Αναψυκτικά</span>
-                    <p class="item-details">Coca-Cola , Πορτοκαλάδα , Λεμονάδα</p>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Special Ποτά</span>
+                    </div>
+                    <span class="item-cost">7,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1567103472667-6898f3a79cf2?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNvY2ElMjBjb2xhfGVufDB8fDB8fHww"
-                    alt="Freddo Espresso" class="item-image">
             </div>
-            <hr>
 
-            <div class="menu-item">
-                <span class="item-cost">2,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Σόδα και Ανθρακούχο</span>
+            <div class="menu-group">
+                <h3 class="group-title">Αναψυκτικά</h3>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Αναψυκτικά</span>
+                        <p class="item-details">Coca-Cola, Πορτοκαλάδα, Λεμονάδα</p>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1614887065001-06c958a7cddd?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c29kYSUyMHdhdGVyfGVufDB8fDB8fHww"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Σόδα Schweppes(Με γεύσεις)</span>
-                    <p class="item-details">Ρόδι , πορτοκάλι , grapefruit</p>
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Σόδα και Ανθρακούχο</span>
+                    </div>
+                    <span class="item-cost">2,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1689063431540-4f1dc89808e8?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHNjaHdlcHBlc3xlbnwwfHwwfHx8MA%3D%3D"
-                    alt="Freddo Espresso" class="item-image">
+                <div class="menu-item">
+                    <div class="item-content">
+                        <span class="item-title">Σόδα Schweppes (με γεύσεις)</span>
+                        <p class="item-details">Ρόδι, πορτοκάλι, grapefruit</p>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
+                </div>
             </div>
         </section>
 
 
         <section id="snacks" class="menu-category">
-            <div class="section-title">Σνακς & Γλυκά</div>
+            <h2 class="section-title">Σνακς &amp; Γλυκά</h2>
 
-            <div class="menu-item">
-                <span class="item-cost">8,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Πίτσα οκτάρα</span>
-                    <p class="item-details">Μαργαρίτα</p>
+            <div class="menu-group">
+                <h3 class="group-title">Αλμυρά</h3>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1702716059239-385baacdabdc?w=240&h=240&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cGl6emElMjBtYXJnYXJpdGF8ZW58MHx8MHx8fDA%3D"
+                        alt="Πίτσα οκτάρα" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Πίτσα οκτάρα</span>
+                        <p class="item-details">Μαργαρίτα</p>
+                    </div>
+                    <span class="item-cost">8,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1702716059239-385baacdabdc?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cGl6emElMjBtYXJnYXJpdGF8ZW58MHx8MHx8fDA%3D"
-                    alt="Freddo Espresso" class="item-image">
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=240&h=240&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBpenphJTIwc3BlY2lhbHxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Πίτσα οκτάρα" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Πίτσα οκτάρα</span>
+                        <p class="item-details">Special</p>
+                    </div>
+                    <span class="item-cost">10,00 €</span>
+                </div>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1626203050468-9308df7964fc?w=240&h=240&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjR8fGJhZ3VldHRlJTIwc2FuZHdpY2h8ZW58MHx8MHx8fDA%3D"
+                        alt="Μπαγκέτα" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Μπαγκέτα</span>
+                        <p class="item-details">Κασέρι &amp; ζαμπόν ή γαλοπούλα.</p>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
+                </div>
             </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">10,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Πίτσα οκτάρα</span>
-                    <p class="item-details">Special</p>
+
+            <div class="menu-group">
+                <h3 class="group-title">Γλυκά</h3>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=240&h=240&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGljZWNyZWFtfGVufDB8fDB8fHww"
+                        alt="Παγωτό" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Παγωτό</span>
+                        <p class="item-details">+2,50 κάθε επιπλέον μπάλα.</p>
+                    </div>
+                    <span class="item-cost">2,50 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBpenphJTIwc3BlY2lhbHxlbnwwfHwwfHx8MA%3D%3D"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Μπαγκέτα</span>
-                    <p class="item-details">Κασέρι & Ζαμπόν η γαλοπούλα.</p>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1634215751955-5bdb12db6c0c?w=240&h=240&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzR8fHdhZmZsZXxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Βάφλα" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Βάφλα</span>
+                        <p class="item-details">+2,00 € με μπάλα παγωτό.</p>
+                    </div>
+                    <span class="item-cost">4,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1626203050468-9308df7964fc?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjR8fGJhZ3VldHRlJTIwc2FuZHdpY2h8ZW58MHx8MHx8fDA%3D"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">2,50 €</span>
-                <div class="item-content">
-                    <span class="item-title">Παγωτό</span>
-                    <p class="item-details">+2,50 κάθε επιπλέον μπάλα.</p>
+                <div class="menu-item">
+                    <img src="https://live-kitchen.gr/wp-content/uploads/2021/03/43708932_1077548785755653_5111111717618712576_o.jpg"
+                        alt="Ραβανί ή Καρυδόπιτα" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Ραβανί ή Καρυδόπιτα</span>
+                        <p class="item-details">+2,00 € με μπάλα παγωτό.</p>
+                    </div>
+                    <span class="item-cost">4,00€</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGljZWNyZWFtfGVufDB8fDB8fHww"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">4,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Βάφλα</span>
-                    <p class="item-details">+2,00 € με μπάλα παγωτό.</p>
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1617305855058-336d24456869?w=240&h=240&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2hvY29sYXRlJTIwc291ZmZsZXxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Σουφλέ" class="item-image" width="88" height="88" loading="lazy" decoding="async">
+                    <div class="item-content">
+                        <span class="item-title">Σουφλέ</span>
+                        <p class="item-details">+2,00 € με μπάλα παγωτό.</p>
+                    </div>
+                    <span class="item-cost">4,00 €</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1634215751955-5bdb12db6c0c?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzR8fHdhZmZsZXxlbnwwfHwwfHx8MA%3D%3D"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">4,00€</span>
-                <div class="item-content">
-                    <span class="item-title">Ραβανί η Καρυδόπιτα</span>
-                    <p class="item-details">+2,00 € με μπάλα παγωτό.</p>
-                </div>
-                <img src="https://live-kitchen.gr/wp-content/uploads/2021/03/43708932_1077548785755653_5111111717618712576_o.jpg"
-                    alt="Freddo Espresso" class="item-image">
-            </div>
-            <hr>
-            <div class="menu-item">
-                <span class="item-cost">4,00 €</span>
-                <div class="item-content">
-                    <span class="item-title">Σουφλέ</span>
-                    <p class="item-details">+2,00 € με μπάλα παγωτό..</p>
-                </div>
-                <img src="https://images.unsplash.com/photo-1617305855058-336d24456869?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2hvY29sYXRlJTIwc291ZmZsZXxlbnwwfHwwfHx8MA%3D%3D"
-                    alt="Freddo Espresso" class="item-image">
             </div>
         </section>
-
-
+        </main>
 
         <footer>
+            <!-- Τα στοιχεία του μαγαζιού μπαίνουν εδώ από το SHOP, στην αρχή του choco.js -->
+            <div id="shop-actions" class="shop-actions"></div>
+            <ul id="shop-info" class="shop-info" hidden></ul>
             <p>&copy; 2026 Choco. All rights reserved.</p>
         </footer>
 
